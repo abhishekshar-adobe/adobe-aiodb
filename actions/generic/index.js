@@ -29,7 +29,7 @@ async function main(params) {
 
   return {
     statusCode: 200,
-    body: "Event metadata stored successfully",
+    body: "API metadata stored successfully",
   };
 
   try {
