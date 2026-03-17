@@ -27,11 +27,6 @@ async function main(params) {
   // create a Logger
   const logger = Core.Logger("main", { level: params.LOG_LEVEL || "info" });
 
-  return {
-    statusCode: 200,
-    body: "Event metadata stored successfully",
-  };
-
   try {
     // 'info' is the default level if not set
     logger.info("Calling the main action");
