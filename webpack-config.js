@@ -6,11 +6,11 @@ module.exports = {
         // includes, excludes are in tsconfig.json
         test: /\.ts?$/,
         exclude: /node_modules/,
-        use: 'ts-loader'
-      }
-    ]
+        use: 'ts-loader',
+      },
+    ],
   },
   output: {
-    filename: 'bundle.js'
-  }
-}
+    filename: 'bundle.js',
+  },
+};

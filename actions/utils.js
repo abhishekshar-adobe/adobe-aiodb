@@ -1,6 +1,6 @@
-/* 
-* <license header>
-*/
+/*
+ * <license header>
+ */
 
 /* This file exposes some common utilities for your actions */
 
@@ -14,25 +14,25 @@
  * @returns {string}
  *
  */
-function stringParameters (params) {
+function stringParameters(params) {
   // shallow copy to not override first level references
-  const paramsShallowCopy = { ...params }
+  const paramsShallowCopy = { ...params };
   // hide credentials from the include-ims-credentials annotation without
   // overriding fields in __ims_oauth_s2s
   if (params.__ims_oauth_s2s?.client_secret) {
     paramsShallowCopy.__ims_oauth_s2s = {
       ...params.__ims_oauth_s2s,
-      client_secret: '<hidden>'
-    }
+      client_secret: '<hidden>',
+    };
   }
   // hide authorization token without overriding fields in __ow_headers
   if (params.__ow_headers?.authorization) {
     paramsShallowCopy.__ow_headers = {
       ...params.__ow_headers,
-      authorization: '<hidden>'
-    }
+      authorization: '<hidden>',
+    };
   }
-  return JSON.stringify(paramsShallowCopy)
+  return JSON.stringify(paramsShallowCopy);
 }
 
 /**
@@ -48,13 +48,16 @@ function stringParameters (params) {
  * @returns {array}
  * @private
  */
-function getMissingKeys (obj, required) {
-  return required.filter(r => {
-    const splits = r.split('.')
-    const last = splits[splits.length - 1]
-    const traverse = splits.slice(0, -1).reduce((tObj, split) => { tObj = (tObj[split] || {}); return tObj }, obj)
-    return traverse[last] === undefined || traverse[last] === '' // missing default params are empty string
-  })
+function getMissingKeys(obj, required) {
+  return required.filter((r) => {
+    const splits = r.split('.');
+    const last = splits[splits.length - 1];
+    const traverse = splits.slice(0, -1).reduce((tObj, split) => {
+      tObj = tObj[split] || {};
+      return tObj;
+    }, obj);
+    return traverse[last] === undefined || traverse[last] === ''; // missing default params are empty string
+  });
 }
 
 /**
@@ -71,29 +74,29 @@ function getMissingKeys (obj, required) {
  * @returns {string} if the return value is not null, then it holds an error message describing the missing inputs.
  *
  */
-function checkMissingRequestInputs (params, requiredParams = [], requiredHeaders = []) {
-  let errorMessage = null
+function checkMissingRequestInputs(params, requiredParams = [], requiredHeaders = []) {
+  let errorMessage = null;
 
   // input headers are always lowercase
-  requiredHeaders = requiredHeaders.map(h => h.toLowerCase())
+  requiredHeaders = requiredHeaders.map((h) => h.toLowerCase());
   // check for missing headers
-  const missingHeaders = getMissingKeys(params.__ow_headers || {}, requiredHeaders)
+  const missingHeaders = getMissingKeys(params.__ow_headers || {}, requiredHeaders);
   if (missingHeaders.length > 0) {
-    errorMessage = `missing header(s) '${missingHeaders}'`
+    errorMessage = `missing header(s) '${missingHeaders}'`;
   }
 
   // check for missing parameters
-  const missingParams = getMissingKeys(params, requiredParams)
+  const missingParams = getMissingKeys(params, requiredParams);
   if (missingParams.length > 0) {
     if (errorMessage) {
-      errorMessage += ' and '
+      errorMessage += ' and ';
     } else {
-      errorMessage = ''
+      errorMessage = '';
     }
-    errorMessage += `missing parameter(s) '${missingParams}'`
+    errorMessage += `missing parameter(s) '${missingParams}'`;
   }
 
-  return errorMessage
+  return errorMessage;
 }
 
 /**
@@ -105,13 +108,15 @@ function checkMissingRequestInputs (params, requiredParams = [], requiredHeaders
  * @returns {string|undefined} the token string or undefined if not set in request headers.
  *
  */
-function getBearerToken (params) {
-  if (params.__ow_headers &&
-      params.__ow_headers.authorization &&
-      params.__ow_headers.authorization.startsWith('Bearer ')) {
-    return params.__ow_headers.authorization.substring('Bearer '.length)
+function getBearerToken(params) {
+  if (
+    params.__ow_headers &&
+    params.__ow_headers.authorization &&
+    params.__ow_headers.authorization.startsWith('Bearer ')
+  ) {
+    return params.__ow_headers.authorization.substring('Bearer '.length);
   }
-  return undefined
+  return undefined;
 }
 /**
  *
@@ -127,23 +132,23 @@ function getBearerToken (params) {
  * @returns {object} the error object, ready to be returned from the action main's function.
  *
  */
-function errorResponse (statusCode, message, logger) {
+function errorResponse(statusCode, message, logger) {
   if (logger && typeof logger.info === 'function') {
-    logger.info(`${statusCode}: ${message}`)
+    logger.info(`${statusCode}: ${message}`);
   }
   return {
     error: {
       statusCode,
       body: {
-        error: message
-      }
-    }
-  }
+        error: message,
+      },
+    },
+  };
 }
 
 module.exports = {
   errorResponse,
   getBearerToken,
   stringParameters,
-  checkMissingRequestInputs
-}
+  checkMissingRequestInputs,
+};
