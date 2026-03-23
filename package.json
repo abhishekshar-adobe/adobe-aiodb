@@ -3,11 +3,13 @@
   "version": "0.0.1",
   "private": true,
   "dependencies": {
+    "@adobe/aio-lib-db": "^1",
     "@adobe/aio-sdk": "^6",
     "@adobe/generator-add-action-generic": "^2.0.0",
     "@adobe/generator-add-publish-events": "^1.0.1",
     "@adobe/generator-app-events-generic": "^2.0.1",
     "cloudevents": "^4.0.2",
+    "bson": "^6",
     "node-fetch": "^2.6.0",
     "uuid": "^8.0.0"
   },

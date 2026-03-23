@@ -58,8 +58,30 @@ application:
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: debug
-              DB_API_URL: $DB_API_URL
-              DB_API_TOKEN: $DB_API_TOKEN
+              DB_REGION: $DB_REGION
+              CONTENT_EVENTS_COLLECTION: $CONTENT_EVENTS_COLLECTION
+              IMS_CLIENT_ID: $IMS_CLIENT_ID
+              IMS_CLIENT_SECRET: $IMS_CLIENT_SECRET
+              IMS_TOKEN_URL: $IMS_TOKEN_URL
+              IMS_SCOPES: $IMS_SCOPES
+              AEM_API_BASE_URL: $AEM_API_BASE_URL
+              AEM_CONCEPT_TREE_ENDPOINT: $AEM_CONCEPT_TREE_ENDPOINT
+              ELASTICSEARCH_URL: $ELASTICSEARCH_URL
+              ELASTICSEARCH_INDEX: $ELASTICSEARCH_INDEX
+              ELASTICSEARCH_USERNAME: $ELASTICSEARCH_USERNAME
+              ELASTICSEARCH_PASSWORD: $ELASTICSEARCH_PASSWORD
+              ELASTICSEARCH_API_KEY: $ELASTICSEARCH_API_KEY
+              BATCH_SIZE: $BATCH_SIZE
+            annotations:
+              require-adobe-auth: false
+              final: true
+          content-sync:
+            function: actions/content-sync/index.js
+            web: false
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              DB_REGION: $DB_REGION
               CONTENT_EVENTS_COLLECTION: $CONTENT_EVENTS_COLLECTION
               IMS_CLIENT_ID: $IMS_CLIENT_ID
               IMS_CLIENT_SECRET: $IMS_CLIENT_SECRET
